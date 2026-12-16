@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
 import { useTheme } from '../../context/ThemeProvider';
 import { FaSun, FaMoon, FaBars, FaTimes } from 'react-icons/fa';
@@ -16,7 +16,7 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const links = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact'];
+  const links = ['Home', 'About', 'Skills', 'Projects', 'Education', 'Experience', 'Certifications', 'Contact'];
 
   return (
     <nav style={{ ...styles.nav, ...(scrolled ? styles.navScrolled : {}) }}>
@@ -28,7 +28,7 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Menu */}
-        <ul style={styles.desktopMenu}>
+        <ul className="nav-desktop" style={styles.desktopMenu}>
           {links.map((link) => (
             <li key={link}>
               <Link
@@ -52,7 +52,7 @@ const Navbar = () => {
         </ul>
 
         {/* Mobile Menu Icon */}
-        <div style={styles.mobileMenuIcon} onClick={() => setNavOpen(!navOpen)}>
+        <div className="nav-mobile-toggle" style={styles.mobileMenuIcon} onClick={() => setNavOpen(!navOpen)}>
           {navOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
         </div>
       </div>

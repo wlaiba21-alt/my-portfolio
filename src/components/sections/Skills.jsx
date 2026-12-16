@@ -1,39 +1,19 @@
-import React from 'react';
 import { motion } from 'framer-motion';
+import {
+  FaFigma, FaPencilAlt, FaProjectDiagram, FaUsers, FaThLarge,
+  FaRegLightbulb, FaObjectGroup, FaMobileAlt, FaLayerGroup,
+} from 'react-icons/fa';
 
-const skillsData = [
-  {
-    category: 'Frontend Development',
-    items: [
-      { name: 'HTML5', level: 95 },
-      { name: 'CSS3', level: 90 },
-      { name: 'JavaScript', level: 82 },
-      { name: 'React.js', level: 80 },
-      { name: 'Bootstrap', level: 88 },
-      { name: 'Responsive Web Design', level: 92 },
-    ],
-  },
-  {
-    category: 'UI/UX Design',
-    items: [
-      { name: 'Figma', level: 90 },
-      { name: 'Canva', level: 95 },
-      { name: 'Wireframing', level: 88 },
-      { name: 'Prototyping', level: 85 },
-      { name: 'User Interface Design', level: 90 },
-    ],
-  },
-  {
-    category: 'Backend & Tools',
-    items: [
-      { name: 'Node.js', level: 65 },
-      { name: 'Express.js', level: 60 },
-      { name: 'MongoDB', level: 68 },
-      { name: 'REST APIs', level: 72 },
-      { name: 'Git & GitHub', level: 85 },
-      { name: 'VS Code / Postman', level: 90 },
-    ],
-  },
+const skills = [
+  { icon: <FaFigma />, name: 'Figma', desc: 'My primary tool for interface design and clickable prototypes.' },
+  { icon: <FaPencilAlt />, name: 'Wireframing', desc: 'Structuring layouts and user flows before visual design.' },
+  { icon: <FaProjectDiagram />, name: 'Prototyping', desc: 'Turning static screens into interactive, testable flows.' },
+  { icon: <FaUsers />, name: 'User Research', desc: 'Understanding user needs, goals and pain points.' },
+  { icon: <FaThLarge />, name: 'User Interface Design', desc: 'Designing clean, consistent and accessible screens.' },
+  { icon: <FaRegLightbulb />, name: 'User Experience Design', desc: 'Shaping smooth and intuitive end-to-end journeys.' },
+  { icon: <FaObjectGroup />, name: 'Auto Layout', desc: 'Building flexible, responsive components in Figma.' },
+  { icon: <FaMobileAlt />, name: 'Responsive Design', desc: 'Designs that adapt across desktop, tablet and mobile.' },
+  { icon: <FaLayerGroup />, name: 'Design Principles', desc: 'Applying hierarchy, spacing, colour and typography.' },
 ];
 
 const Skills = () => {
@@ -41,70 +21,55 @@ const Skills = () => {
     <section id="skills" className="section">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          className="section-head"
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="gradient-text" style={styles.heading}>Technical Skills</h2>
-
-          <div style={styles.grid}>
-            {skillsData.map((group, idx) => (
-              <motion.div
-                key={idx}
-                className="glass"
-                style={styles.card}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -6 }}
-              >
-                <h3 style={styles.category}>{group.category}</h3>
-                <div style={styles.skillsList}>
-                  {group.items.map((skill, i) => (
-                    <div key={i} style={styles.skillItem}>
-                      <div style={styles.skillHeader}>
-                        <span style={styles.skillName}>{skill.name}</span>
-                        <span style={styles.skillLevel}>{skill.level}%</span>
-                      </div>
-                      <div style={styles.progressBarBg}>
-                        <motion.div
-                          style={styles.progressBarFill}
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.level}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1, delay: i * 0.1 }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <span className="section-badge">Skills</span>
+          <h2 className="section-title">What I design with</h2>
+          <p className="section-subtitle">
+            A focused UI/UX toolkit spanning research, wireframing, prototyping and interface design.
+          </p>
         </motion.div>
+
+        <div style={styles.grid}>
+          {skills.map((skill, idx) => (
+            <motion.div
+              key={skill.name}
+              className="glass"
+              style={styles.card}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: (idx % 3) * 0.08 }}
+              whileHover={{ y: -8 }}
+            >
+              <div style={styles.iconWrap}>{skill.icon}</div>
+              <h3 style={styles.name}>{skill.name}</h3>
+              <p style={styles.desc}>{skill.desc}</p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
 };
 
 const styles = {
-  heading: { fontSize: '40px', fontWeight: '700', textAlign: 'center', marginBottom: '50px' },
-  grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '30px' },
-  card: { padding: '35px', transition: 'transform 0.3s ease' },
-  category: {
-    fontSize: '20px', fontWeight: '600', marginBottom: '24px', color: 'var(--text-primary)',
-    paddingBottom: '12px', borderBottom: '2px solid var(--accent-blue)',
-    display: 'inline-block',
+  grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' },
+  card: { padding: '30px', position: 'relative', overflow: 'hidden' },
+  iconWrap: {
+    width: '52px', height: '52px', borderRadius: '14px',
+    display: 'flex', justifyContent: 'center', alignItems: 'center',
+    fontSize: '22px', marginBottom: '18px',
+    color: 'var(--accent-blue)',
+    background: 'rgba(123, 108, 246, 0.1)',
+    border: '1px solid rgba(123, 108, 246, 0.2)',
   },
-  skillsList: { display: 'flex', flexDirection: 'column', gap: '18px' },
-  skillItem: { width: '100%' },
-  skillHeader: { display: 'flex', justifyContent: 'space-between', marginBottom: '8px' },
-  skillName: { fontWeight: '500', color: 'var(--text-primary)', fontSize: '14px' },
-  skillLevel: { color: 'var(--text-secondary)', fontSize: '13px' },
-  progressBarBg: { width: '100%', height: '8px', backgroundColor: 'var(--glass-border)', borderRadius: '4px', overflow: 'hidden' },
-  progressBarFill: { height: '100%', background: 'var(--accent-gradient)', borderRadius: '4px' },
+  name: { fontSize: '17px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '8px' },
+  desc: { fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.65' },
 };
 
 export default Skills;

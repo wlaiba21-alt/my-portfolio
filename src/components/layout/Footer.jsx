@@ -1,8 +1,7 @@
-import React from 'react';
-import { FaGithub, FaLinkedin, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaFigma, FaLinkedin, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from 'react-icons/fa';
 import { Link } from 'react-scroll';
 
-const quickLinks = ['Home', 'About', 'Skills', 'Projects', 'Resume', 'Contact'];
+const quickLinks = ['Home', 'About', 'Skills', 'Projects', 'Certifications', 'Contact'];
 
 const Footer = () => {
   return (
@@ -11,7 +10,7 @@ const Footer = () => {
         {/* Brand */}
         <div style={styles.col}>
           <h2 className="gradient-text" style={styles.logo}>Laiba Waheed</h2>
-          <p style={styles.tagline}>Frontend Developer & UI/UX Designer</p>
+          <p style={styles.tagline}>UI/UX Designer</p>
           <p style={styles.tagline}>Lahore, Pakistan</p>
         </div>
 
@@ -40,8 +39,8 @@ const Footer = () => {
           <p style={styles.contactItem}><FaPhoneAlt style={styles.cIcon}/> +92 326 8550158</p>
           <p style={styles.contactItem}><FaEnvelope style={styles.cIcon}/> wlaiba21@gmail.com</p>
           <div style={styles.socials}>
-            <a href="https://github.com" target="_blank" rel="noreferrer" style={styles.icon}><FaGithub size={22}/></a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" style={styles.icon}><FaLinkedin size={22}/></a>
+            <a href="https://www.linkedin.com/in/laiba-waheed" target="_blank" rel="noreferrer" style={styles.icon}><FaLinkedin size={22}/></a>
+            <a href="https://www.figma.com/" target="_blank" rel="noreferrer" style={styles.icon}><FaFigma size={20}/></a>
             <a href="mailto:wlaiba21@gmail.com" style={styles.icon}><FaEnvelope size={22}/></a>
           </div>
         </div>

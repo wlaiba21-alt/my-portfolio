@@ -1,17 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, useScroll } from 'framer-motion';
 import Navbar from './components/layout/Navbar.jsx';
 import Footer from './components/layout/Footer.jsx';
 import Hero from './components/sections/Hero.jsx';
 import About from './components/sections/About.jsx';
 import Skills from './components/sections/Skills.jsx';
-import Education from './components/sections/Education.jsx';
-import Resume from './components/sections/Resume.jsx';
 import Projects from './components/sections/Projects.jsx';
+import Education from './components/sections/Education.jsx';
 import Experience from './components/sections/Experience.jsx';
-import Services from './components/sections/Services.jsx';
-import Achievements from './components/sections/Achievements.jsx';
-import WhyHireMe from './components/sections/WhyHireMe.jsx';
+import Certifications from './components/sections/Certifications.jsx';
 import Contact from './components/sections/Contact.jsx';
 import ScrollToTop from './components/ui/ScrollToTop.jsx';
 import CustomCursor from './components/ui/CustomCursor.jsx';
@@ -45,14 +42,11 @@ function App() {
       <main>
         <Hero />
         <About />
-        <Resume />
         <Skills />
-        <Education />
         <Projects />
+        <Education />
         <Experience />
-        <Services />
-        <Achievements />
-        <WhyHireMe />
+        <Certifications />
         <Contact />
       </main>
       <Footer />

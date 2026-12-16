@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFigma, FaLinkedin } from 'react-icons/fa';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -28,34 +28,44 @@ const Contact = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="gradient-text" style={styles.heading}>Get In Touch</h2>
+          <div className="section-head">
+            <span className="section-badge">Contact</span>
+            <h2 className="section-title">Let&apos;s Work Together</h2>
+            <p className="section-subtitle">
+              Have a project, a role, or a collaboration in mind? I&apos;d love to hear from you.
+            </p>
+          </div>
 
           <div style={styles.wrapper}>
             {/* Info */}
             <div style={styles.infoContainer}>
-              <h3 style={styles.subHeading}>Let's Work Together</h3>
+              <h3 style={styles.subHeading}>Get In Touch</h3>
               <p style={styles.text}>
-                Feel free to reach out for job opportunities, freelance collaborations, or just to say hi!
-                I'm currently open to new opportunities.
+                Feel free to reach out for UI/UX opportunities, design collaborations, or just to say hi!
+                I&apos;m currently open to new opportunities.
               </p>
 
               {[
                 { icon: <FaMapMarkerAlt />, label: 'Location', value: 'Lahore, Pakistan' },
                 { icon: <FaPhoneAlt />,     label: 'Phone',    value: '+92 326 8550158' },
-                { icon: <FaEnvelope />,     label: 'Email',    value: 'wlaiba21@gmail.com' },
+                { icon: <FaEnvelope />,     label: 'Email',    value: 'wlaiba21@gmail.com', href: 'mailto:wlaiba21@gmail.com' },
               ].map((item, i) => (
                 <div key={i} style={styles.infoItem}>
                   <div style={styles.icon}>{item.icon}</div>
                   <div>
                     <h4 style={styles.infoTitle}>{item.label}</h4>
-                    <p style={styles.infoText}>{item.value}</p>
+                    {item.href ? (
+                      <a href={item.href} style={styles.infoLink}>{item.value}</a>
+                    ) : (
+                      <p style={styles.infoText}>{item.value}</p>
+                    )}
                   </div>
                 </div>
               ))}
 
               <div style={styles.socialRow}>
-                <a href="https://github.com" target="_blank" rel="noreferrer" style={styles.socialBtn}><FaGithub size={20}/></a>
-                <a href="https://linkedin.com" target="_blank" rel="noreferrer" style={styles.socialBtn}><FaLinkedin size={20}/></a>
+                <a href="https://www.linkedin.com/in/laiba-waheed" target="_blank" rel="noreferrer" style={styles.socialBtn}><FaLinkedin size={20}/></a>
+                <a href="https://www.figma.com/" target="_blank" rel="noreferrer" style={styles.socialBtn}><FaFigma size={18}/></a>
                 <a href="mailto:wlaiba21@gmail.com" style={styles.socialBtn}><FaEnvelope size={20}/></a>
               </div>
             </div>
@@ -66,7 +76,7 @@ const Contact = () => {
                 <div style={styles.success}>
                   <div style={styles.successIcon}>✅</div>
                   <h3 style={{ color: 'var(--accent-teal)', marginBottom: '10px' }}>Message Sent!</h3>
-                  <p style={{ color: 'var(--text-secondary)' }}>Thank you! I'll get back to you shortly.</p>
+                  <p style={{ color: 'var(--text-secondary)' }}>Thank you! I&apos;ll get back to you shortly.</p>
                   <button onClick={() => setSubmitted(false)} className="ripple-btn" style={{ ...styles.submitBtn, marginTop: '20px' }}>
                     Send Another
                   </button>
@@ -116,7 +126,6 @@ const Contact = () => {
 };
 
 const styles = {
-  heading: { fontSize: '40px', fontWeight: '700', textAlign: 'center', marginBottom: '50px' },
   wrapper: { display: 'flex', flexWrap: 'wrap', gap: '50px', justifyContent: 'space-between' },
   infoContainer: { flex: '1 1 360px' },
   subHeading: { fontSize: '28px', color: 'var(--text-primary)', marginBottom: '16px', fontWeight: '600' },
@@ -130,6 +139,10 @@ const styles = {
   },
   infoTitle: { fontSize: '16px', color: 'var(--text-primary)', marginBottom: '4px', fontWeight: '600' },
   infoText: { fontSize: '14px', color: 'var(--text-secondary)' },
+  infoLink: {
+    fontSize: '14px', color: 'var(--text-secondary)', textDecoration: 'none',
+    cursor: 'pointer', transition: 'color 0.3s ease',
+  },
   socialRow: { display: 'flex', gap: '14px', marginTop: '10px' },
   socialBtn: {
     width: '44px', height: '44px', borderRadius: '50%',
